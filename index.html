@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyVault — Premium Study Materials</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --cream: #faf8f3;
+    --gold: #c9a84c;
+    --gold-light: #f0d98b;
+    --rust: #c0392b;
+    --card-bg: #ffffff;
+    --border: #e8e2d5;
+    --muted: #7a7468;
+    --success: #1a7a4a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--ink);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    border-bottom: 2px solid var(--gold);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; color: var(--gold); letter-spacing: .02em;
+  }
+  .nav-links { display: flex; gap: 28px; align-items: center; }
+  .nav-links a {
+    color: #ccc; text-decoration: none; font-size: .9rem;
+    font-weight: 500; transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .btn-admin {
+    background: transparent; border: 1px solid var(--gold);
+    color: var(--gold); padding: 7px 18px; border-radius: 4px;
+    cursor: pointer; font-family: 'DM Sans', sans-serif;
+    font-size: .85rem; font-weight: 600; transition: all .2s;
+  }
+  .btn-admin:hover { background: var(--gold); color: var(--ink); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 90px 5% 80px;
+    text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(201,168,76,.15);
+    border: 1px solid var(--gold); color: var(--gold);
+    padding: 5px 16px; border-radius: 20px; font-size: .78rem;
+    font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    color: #fff; line-height: 1.12; margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero p {
+    color: #aaa; font-size: 1.05rem; max-width: 520px;
+    margin: 0 auto 36px; line-height: 1.7;
+  }
+  .hero-cta {
+    display: inline-block; background: var(--gold);
+    color: var(--ink); padding: 14px 36px; border-radius: 6px;
+    font-weight: 700; font-size: 1rem; text-decoration: none;
+    letter-spacing: .03em; transition: transform .2s, box-shadow .2s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(201,168,76,.35); }
+  .hero-stats {
+    display: flex; justify-content: center; gap: 48px; margin-top: 56px;
+    border-top: 1px solid rgba(255,255,255,.08); padding-top: 36px;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; color: var(--gold); font-weight: 900;
+  }
+  .stat-lbl { color: #888; font-size: .8rem; margin-top: 3px; }
+
+  /* ── SECTION HEADER ── */
+  .section { padding: 80px 5%; }
+  .section-header { text-align: center; margin-bottom: 56px; }
+  .section-tag {
+    display: inline-block; color: var(--gold);
+    font-size: .78rem; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.2;
+  }
+  .section-sub { color: var(--muted); margin-top: 12px; font-size: .95rem; }
+
+  /* ── PRODUCT GRID ── */
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+    gap: 28px;
+  }
+  .product-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px; overflow: hidden;
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+  }
+  .product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 16px 40px rgba(0,0,0,.1);
+  }
+  .card-thumb {
+    height: 170px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 3.5rem; position: relative;
+    overflow: hidden;
+  }
+  .card-thumb::after {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,.08));
+  }
+  .card-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--gold); color: var(--ink);
+    padding: 3px 10px; border-radius: 20px; font-size: .72rem;
+    font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+    z-index: 2;
+  }
+  .card-body { padding: 20px 22px 22px; }
+  .card-category {
+    font-size: .72rem; font-weight: 700; letter-spacing: .1em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 7px;
+  }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700; line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .card-desc {
+    color: var(--muted); font-size: .88rem; line-height: 1.6;
+    margin-bottom: 18px;
+  }
+  .card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--border); padding-top: 16px;
+    margin-top: 4px;
+  }
+  .card-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; font-weight: 900; color: var(--ink);
+  }
+  .card-price span { font-family: 'DM Sans', sans-serif; font-size: .8rem; color: var(--muted); font-weight: 400; }
+  .btn-buy {
+    background: var(--ink); color: #fff;
+    border: none; padding: 10px 22px; border-radius: 6px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600; font-size: .88rem; cursor: pointer;
+    transition: background .2s, transform .15s;
+    letter-spacing: .02em;
+  }
+  .btn-buy:hover { background: var(--gold); color: var(--ink); transform: scale(1.03); }
+
+  /* ── WHY US ── */
+  .why-section {
+    background: var(--ink); padding: 80px 5%;
+  }
+  .why-section .section-title { color: #fff; }
+  .why-section .section-sub { color: #999; }
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 24px; margin-top: 0;
+  }
+  .feature-card {
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 10px; padding: 28px 22px;
+    transition: border-color .2s, background .2s;
+  }
+  .feature-card:hover {
+    border-color: var(--gold); background: rgba(201,168,76,.05);
+  }
+  .feature-icon { font-size: 2rem; margin-bottom: 14px; }
+  .feature-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: #fff; margin-bottom: 8px;
+  }
+  .feature-desc { color: #888; font-size: .85rem; line-height: 1.6; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,.65); z-index: 200;
+    align-items: center; justify-content: center;
+    backdrop-filter: blur(4px);
+  }
+  .modal-overlay.active { display: flex; }
+  .modal {
+    background: #fff; border-radius: 14px;
+    width: min(540px, 92vw); overflow: hidden;
+    animation: slideUp .3s ease;
+  }
+  @keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to   { transform: translateY(0);    opacity: 1; }
+  }
+  .modal-header {
+    background: var(--ink); padding: 22px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold); font-size: 1.2rem;
+  }
+  .modal-close {
+    background: none; border: none; color: #aaa;
+    font-size: 1.5rem; cursor: pointer; line-height: 1;
+    transition: color .2s;
+  }
+  .modal-close:hover { color: #fff; }
+  .modal-body { padding: 28px; }
+  .product-summary {
+    display: flex; gap: 16px; align-items: center;
+    background: #f8f6f1; border-radius: 8px; padding: 14px 16px;
+    margin-bottom: 24px;
+  }
+  .product-summary-icon { font-size: 2rem; }
+  .product-summary-info h4 { font-weight: 600; font-size: .95rem; }
+  .product-summary-info p { color: var(--muted); font-size: .82rem; margin-top: 3px; }
+  .product-summary-price {
+    margin-left: auto; font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 900; color: var(--ink);
+  }
+  .form-group { margin-bottom: 16px; }
+  .form-group label {
+    display: block; font-size: .82rem; font-weight: 600;
+    margin-bottom: 6px; color: var(--ink);
+  }
+  .form-group input {
+    width: 100%; border: 1.5px solid var(--border);
+    border-radius: 7px; padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    transition: border-color .2s; outline: none;
+  }
+  .form-group input:focus { border-color: var(--gold); }
+  .razorpay-btn {
+    width: 100%; background: #0066cc; color: #fff;
+    border: none; padding: 14px; border-radius: 8px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem;
+    font-weight: 700; cursor: pointer; margin-top: 8px;
+    transition: background .2s, transform .15s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+  }
+  .razorpay-btn:hover { background: #0052a3; transform: translateY(-1px); }
+  .razorpay-logo { font-size: 1.1rem; }
+  .secure-note {
+    text-align: center; color: var(--muted); font-size: .77rem;
+    margin-top: 10px;
+  }
+
+  /* ── SUCCESS MODAL ── */
+  .success-content { text-align: center; padding: 12px 0; }
+  .success-icon { font-size: 3.5rem; margin-bottom: 16px; }
+  .success-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem; margin-bottom: 10px;
+  }
+  .success-content p { color: var(--muted); font-size: .9rem; margin-bottom: 24px; }
+  .download-btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--success); color: #fff;
+    padding: 12px 28px; border-radius: 7px;
+    font-weight: 700; font-size: .95rem; text-decoration: none;
+    transition: background .2s, transform .15s;
+    border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  }
+  .download-btn:hover { background: #145c38; transform: translateY(-1px); }
+
+  /* ── ADMIN SECTION ── */
+  .admin-section {
+    background: #f0ede6; padding: 80px 5%;
+    border-top: 3px solid var(--gold);
+  }
+  .admin-section .section-title::before {
+    content: '🔐 ';
+  }
+  .admin-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .admin-form {
+    background: #fff; border-radius: 12px;
+    padding: 28px; border: 1px solid var(--border);
+  }
+  .admin-form h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; margin-bottom: 22px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .admin-form select, .admin-form textarea {
+    width: 100%; border: 1.5px solid var(--border);
+    border-radius: 7px; padding: 10px 14px;
+    font-family: 'DM Sans', sans-serif; font-size: .9rem;
+    outline: none; transition: border-color .2s;
+    background: #fff;
+  }
+  .admin-form select:focus, .admin-form textarea:focus { border-color: var(--gold); }
+  .admin-form textarea { resize: vertical; min-height: 80px; }
+  .admin-submit {
+    background: var(--gold); color: var(--ink);
+    border: none; padding: 12px 28px; border-radius: 7px;
+    font-family: 'DM Sans', sans-serif; font-weight: 700;
+    font-size: .95rem; cursor: pointer; margin-top: 8px;
+    transition: background .2s, transform .15s;
+  }
+  .admin-submit:hover { background: #b5912a; transform: translateY(-1px); }
+  .admin-list { background: #fff; border-radius: 12px; padding: 28px; border: 1px solid var(--border); }
+  .admin-list h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; margin-bottom: 16px;
+    padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .admin-product-item {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid #f0ede6;
+  }
+  .admin-product-item:last-child { border-bottom: none; }
+  .admin-product-icon { font-size: 1.5rem; }
+  .admin-product-info { flex: 1; }
+  .admin-product-name { font-weight: 600; font-size: .9rem; }
+  .admin-product-meta { color: var(--muted); font-size: .78rem; margin-top: 2px; }
+  .btn-delete {
+    background: none; border: 1px solid #ddd; color: var(--muted);
+    padding: 5px 12px; border-radius: 5px; cursor: pointer;
+    font-size: .78rem; transition: all .2s;
+  }
+  .btn-delete:hover { border-color: var(--rust); color: var(--rust); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: #888;
+    text-align: center; padding: 32px 5%;
+    font-size: .85rem; border-top: 2px solid var(--gold);
+  }
+  footer strong { color: var(--gold); font-family: 'Playfair Display', serif; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 680px) {
+    .hero-stats { gap: 28px; flex-wrap: wrap; }
+    .admin-grid { grid-template-columns: 1fr; }
+    .nav-links .btn-admin { display: none; }
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--ink); color: #fff;
+    padding: 12px 22px; border-radius: 8px;
+    border-left: 4px solid var(--gold);
+    font-size: .88rem; font-weight: 500;
+    transform: translateY(80px); opacity: 0;
+    transition: transform .3s, opacity .3s;
+    z-index: 999;
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">📚 StudyVault</div>
+  <div class="nav-links">
+    <a href="#products">Materials</a>
+    <a href="#why">Why Us</a>
+    <button class="btn-admin" onclick="scrollToAdmin()">Admin Panel</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">🎓 Premium Study Materials</div>
+  <h1>Master Any Subject<br>with <span>Expert Notes</span></h1>
+  <p>Curated PDF notes, complete course materials, and solved papers — crafted by toppers and educators.</p>
+  <a href="#products" class="hero-cta">Browse Materials →</a>
+  <div class="hero-stats">
+    <div class="stat-item"><div class="stat-num">2,400+</div><div class="stat-lbl">Students Enrolled</div></div>
+    <div class="stat-item"><div class="stat-num">150+</div><div class="stat-lbl">Study Packs</div></div>
+    <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-lbl">Average Rating</div></div>
+  </div>
+</section>
+
+<!-- PRODUCTS SECTION -->
+<section class="section" id="products">
+  <div class="section-header">
+    <div class="section-tag">📦 All Materials</div>
+    <h2 class="section-title">Choose Your Study Pack</h2>
+    <p class="section-sub">Instant PDF download after payment. No wait, no hassle.</p>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- WHY US -->
+<section class="why-section" id="why">
+  <div class="section-header">
+    <div class="section-tag" style="color:var(--gold)">✨ Our Promise</div>
+    <h2 class="section-title">Why Students Choose StudyVault</h2>
+    <p class="section-sub" style="color:#999">Everything you need. Nothing you don't.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">⚡</div>
+      <div class="feature-title">Instant Delivery</div>
+      <div class="feature-desc">Download your PDF the moment payment is confirmed. No email delays.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Secure Payments</div>
+      <div class="feature-desc">Powered by Razorpay — India's most trusted payment gateway.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📖</div>
+      <div class="feature-title">Topper-Curated</div>
+      <div class="feature-desc">Notes made by AIR toppers and experienced educators.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">♾️</div>
+      <div class="feature-title">Lifetime Access</div>
+      <div class="feature-desc">Buy once, download anytime. Your link never expires.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN SECTION -->
+<section class="admin-section" id="admin">
+  <div class="section-header">
+    <div class="section-tag">⚙️ Manage</div>
+    <h2 class="section-title">Admin Dashboard</h2>
+    <p class="section-sub">Add, manage, and remove study materials from your store.</p>
+  </div>
+  <div class="admin-grid">
+    <div class="admin-form">
+      <h4>Add New Material</h4>
+      <div class="form-group">
+        <label>Title</label>
+        <input type="text" id="adminTitle" placeholder="e.g. Physics Class 12 — Complete Notes">
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="adminCategory">
+          <option>Class 11-12</option>
+          <option>JEE / NEET</option>
+          <option>UPSC / Government</option>
+          <option>Engineering</option>
+          <option>Programming</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="adminDesc" placeholder="Short description of what's included..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Price (₹)</label>
+        <input type="number" id="adminPrice" placeholder="e.g. 199">
+      </div>
+      <div class="form-group">
+        <label>PDF Download Link</label>
+        <input type="text" id="adminPdf" placeholder="https://drive.google.com/...">
+      </div>
+      <div class="form-group">
+        <label>Emoji Icon</label>
+        <input type="text" id="adminIcon" placeholder="📘" maxlength="2">
+      </div>
+      <div class="form-group">
+        <label>Card Background Color</label>
+        <input type="color" id="adminColor" value="#dbeafe" style="width:60px;height:40px;border:none;cursor:pointer;border-radius:6px;">
+      </div>
+      <button class="admin-submit" onclick="addProduct()">+ Add to Store</button>
+    </div>
+    <div class="admin-list">
+      <h4>Current Materials <span id="productCount" style="font-size:.85rem;color:var(--muted);font-family:'DM Sans',sans-serif;font-weight:400"></span></h4>
+      <div id="adminProductList"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>StudyVault</strong> — Premium Study Materials for Every Aspirant</p>
+  <p style="margin-top:8px">© 2024 StudyVault. All rights reserved. | Powered by Razorpay</p>
+</footer>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Complete Purchase</h3>
+      <button class="modal-close" onclick="closeModal('paymentModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="product-summary" id="modalSummary"></div>
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" id="buyerName" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" id="buyerEmail" placeholder="you@email.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="buyerPhone" placeholder="10-digit number">
+      </div>
+      <button class="razorpay-btn" onclick="initiatePayment()">
+        <span class="razorpay-logo">💳</span>
+        Pay with Razorpay
+      </button>
+      <p class="secure-note">🔒 256-bit SSL encrypted · Secured by Razorpay</p>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS MODAL -->
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>Payment Successful!</h3>
+      <button class="modal-close" onclick="closeModal('successModal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="success-content">
+        <div class="success-icon">🎉</div>
+        <h3>Your Material is Ready!</h3>
+        <p>Payment confirmed. Click below to download your PDF instantly.</p>
+        <a href="#" class="download-btn" id="downloadLink" target="_blank">
+          ⬇️ Download PDF Now
+        </a>
+        <p style="margin-top:16px;font-size:.78rem;color:#aaa">Link also sent to your email.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- RAZORPAY SDK -->
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+// ── DEFAULT PRODUCTS ──────────────────────────────────────────
+let products = [
+  {
+    id: 1, title: "JEE Physics — Complete Notes 2024",
+    category: "JEE / NEET", icon: "⚛️",
+    desc: "Full syllabus covered with 300+ solved numericals, shortcuts, and PYQs. Trusted by 500+ students.",
+    price: 299, color: "#dbeafe", badge: "Bestseller",
+    pdf: "https://example.com/physics-jee.pdf"
+  },
+  {
+    id: 2, title: "UPSC Prelims GS Paper I Digest",
+    category: "UPSC / Government", icon: "🏛️",
+    desc: "Concise yet comprehensive notes covering History, Geography, Polity, Economy, and Environment.",
+    price: 499, color: "#d1fae5", badge: "New",
+    pdf: "https://example.com/upsc-gs.pdf"
+  },
+  {
+    id: 3, title: "Class 12 Mathematics Formula Bank",
+    category: "Class 11-12", icon: "📐",
+    desc: "Every formula, theorem, and important result from NCERT + RD Sharma. Perfect last-minute revision.",
+    price: 149, color: "#fce7f3", badge: "Popular",
+    pdf: "https://example.com/math-class12.pdf"
+  },
+  {
+    id: 4, title: "Python for Data Science — Full Course",
+    category: "Programming", icon: "🐍",
+    desc: "From variables to ML models. 250+ pages with code examples, projects, and interview questions.",
+    price: 599, color: "#ede9fe", badge: "Premium",
+    pdf: "https://example.com/python-ds.pdf"
+  },
+  {
+    id: 5, title: "NEET Biology — Chapter-wise MCQs",
+    category: "JEE / NEET", icon: "🧬",
+    desc: "5000+ MCQs with detailed explanations. Covers Botany + Zoology as per latest NMC syllabus.",
+    price: 399, color: "#fef3c7", badge: null,
+    pdf: "https://example.com/neet-bio.pdf"
+  },
+  {
+    id: 6, title: "Engineering Drawing Mastery Pack",
+    category: "Engineering", icon: "📏",
+    desc: "Complete guide to orthographic projections, isometric views, and AutoCAD basics with practice sheets.",
+    price: 249, color: "#e0f2fe", badge: null,
+    pdf: "https://example.com/eng-drawing.pdf"
+  }
+];
+
+let currentProduct = null;
+
+// ── RENDER PRODUCTS ───────────────────────────────────────────
+function renderProducts() {
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = products.map(p => `
+    <div class="product-card">
+      <div class="card-thumb" style="background:${p.color}">
+        ${p.icon}
+        ${p.badge ? `<div class="card-badge">${p.badge}</div>` : ''}
+      </div>
+      <div class="card-body">
+        <div class="card-category">${p.category}</div>
+        <div class="card-title">${p.title}</div>
+        <div class="card-desc">${p.desc}</div>
+        <div class="card-footer">
+          <div class="card-price">₹${p.price} <span>one-time</span></div>
+          <button class="btn-buy" onclick="openPayment(${p.id})">Buy Now →</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+  renderAdminList();
+}
+
+// ── ADMIN LIST ────────────────────────────────────────────────
+function renderAdminList() {
+  const list = document.getElementById('adminProductList');
+  document.getElementById('productCount').textContent = `(${products.length} items)`;
+  list.innerHTML = products.map(p => `
+    <div class="admin-product-item">
+      <div class="admin-product-icon">${p.icon}</div>
+      <div class="admin-product-info">
+        <div class="admin-product-name">${p.title}</div>
+        <div class="admin-product-meta">${p.category} · ₹${p.price}</div>
+      </div>
+      <button class="btn-delete" onclick="deleteProduct(${p.id})">Delete</button>
+    </div>
+  `).join('');
+}
+
+// ── ADD PRODUCT ───────────────────────────────────────────────
+function addProduct() {
+  const title = document.getElementById('adminTitle').value.trim();
+  const category = document.getElementById('adminCategory').value;
+  const desc = document.getElementById('adminDesc').value.trim();
+  const price = parseInt(document.getElementById('adminPrice').value);
+  const pdf = document.getElementById('adminPdf').value.trim();
+  const icon = document.getElementById('adminIcon').value || '📄';
+  const color = document.getElementById('adminColor').value;
+
+  if (!title || !desc || !price || !pdf) {
+    showToast('⚠️ Please fill all required fields');
+    return;
+  }
+
+  const newProduct = {
+    id: Date.now(), title, category, icon, desc, price, color, badge: 'New', pdf
+  };
+  products.unshift(newProduct);
+  renderProducts();
+  showToast('✅ Product added to store!');
+  // Reset form
+  ['adminTitle','adminDesc','adminPrice','adminPdf','adminIcon'].forEach(id => document.getElementById(id).value = '');
+}
+
+// ── DELETE PRODUCT ────────────────────────────────────────────
+function deleteProduct(id) {
+  products = products.filter(p => p.id !== id);
+  renderProducts();
+  showToast('🗑️ Product removed');
+}
+
+// ── OPEN PAYMENT MODAL ────────────────────────────────────────
+function openPayment(id) {
+  currentProduct = products.find(p => p.id === id);
+  document.getElementById('modalSummary').innerHTML = `
+    <div class="product-summary-icon">${currentProduct.icon}</div>
+    <div class="product-summary-info">
+      <h4>${currentProduct.title}</h4>
+      <p>${currentProduct.category} · PDF Download</p>
+    </div>
+    <div class="product-summary-price">₹${currentProduct.price}</div>
+  `;
+  document.getElementById('paymentModal').classList.add('active');
+}
+
+function closeModal(id) {
+  document.getElementById(id).classList.remove('active');
+}
+
+// ── RAZORPAY PAYMENT ──────────────────────────────────────────
+function initiatePayment() {
+  const name  = document.getElementById('buyerName').value.trim();
+  const email = document.getElementById('buyerEmail').value.trim();
+  const phone = document.getElementById('buyerPhone').value.trim();
+
+  if (!name || !email || !phone) {
+    showToast('⚠️ Please fill all buyer details');
+    return;
+  }
+
+  // ─── REPLACE 'YOUR_RAZORPAY_KEY_ID' with your actual Razorpay Key ───
+  const options = {
+    key: 'YOUR_RAZORPAY_KEY_ID',
+    amount: currentProduct.price * 100, // paise
+    currency: 'INR',
+    name: 'StudyVault',
+    description: currentProduct.title,
+    image: 'https://via.placeholder.com/60x60/0d0d0d/c9a84c?text=SV',
+    prefill: { name, email, contact: phone },
+    theme: { color: '#c9a84c' },
+    handler: function(response) {
+      // Payment success
+      closeModal('paymentModal');
+      document.getElementById('downloadLink').href = currentProduct.pdf;
+      document.getElementById('successModal').classList.add('active');
+      showToast('🎉 Payment successful! Download started.');
+    },
+    modal: {
+      ondismiss: function() { showToast('Payment cancelled'); }
+    }
+  };
+
+  const rzp = new Razorpay(options);
+  rzp.on('payment.failed', function(r) {
+    showToast('❌ Payment failed. Please try again.');
+  });
+  rzp.open();
+}
+
+// ── SCROLL TO ADMIN ───────────────────────────────────────────
+function scrollToAdmin() {
+  document.getElementById('admin').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ── TOAST ─────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(el => {
+  el.addEventListener('click', e => {
+    if (e.target === el) el.classList.remove('active');
+  });
+});
+
+// ── INIT ──────────────────────────────────────────────────────
+renderProducts();
+</script>
+</body>
+</html>
